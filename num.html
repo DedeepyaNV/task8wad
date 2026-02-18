@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="num">
+<button onclick="convert()">Convert</button>
+<p id="result"></p>
+
+<script>
+function convert(){
+let n=document.getElementById("num").value;
+if(!/^\d{1,3}$/.test(n)){document.getElementById("result").textContent="Invalid input";return;}
+n=parseInt(n);
+
+let ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+let teens=["Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+let tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+
+let word="";
+if(n==0){word="Zero";}
+else{
+if(Math.floor(n/100)>0){word+=ones[Math.floor(n/100)]+" Hundred ";}
+let last=n%100;
+if(last<10)word+=ones[last];
+else if(last<20)word+=teens[last-10];
+else word+=tens[Math.floor(last/10)]+" "+ones[last%10];
+}
+document.getElementById("result").textContent=word;
+}
+</script>
+
+</body>
+</html>

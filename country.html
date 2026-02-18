@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#capital{
+color: blue;
+font-weight: bold;
+font-size: 120%;
+}
+</style>
+</head>
+<body>
+
+<select id="country" onchange="showCapital()">
+<option value="">Select Country</option>
+<option value="New Delhi">India</option>
+<option value="Washington D.C.">USA</option>
+<option value="London">UK</option>
+<option value="Tokyo">Japan</option>
+<option value="Canberra">Australia</option>
+</select>
+
+<ul>
+<li id="capital"></li>
+</ul>
+
+<script>
+function showCapital(){
+document.getElementById("capital").textContent =
+document.getElementById("country").value;
+}
+</script>
+
+</body>
+</html>
